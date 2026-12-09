@@ -5,6 +5,7 @@ Real-time browser-based noise suppression. No install, no backend, works with an
 AudioAura uses the Web Audio API to build a live audio processing chain directly in your browser. Speak into your mic and it filters the sound before routing it to your output device.
 
 ## 🚀 Live Demo
+Try it now: https://hadikashif456.github.io/Audio-Aura/ (allow microphone access when asked)
 
 Open `index.html` in Chrome or Edge. You need to allow microphone access. Microphone access needs a secure page, so if `file://` does not work, serve the folder locally, for example:
 
