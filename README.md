@@ -42,3 +42,7 @@ There is no separate noise gate and no ScriptProcessorNode in the code. The clea
 - DynamicsCompressorNode — volume normalization
 - getUserMedia — microphone access
 - Plain HTML, CSS, JavaScript — no build step, no backend
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the project and send a fix. Small fixes are perfect: tests, accessibility, error messages, docs.
