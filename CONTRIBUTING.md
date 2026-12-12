@@ -26,3 +26,5 @@ Then open http://localhost:8000 and allow microphone access.
 4. Open a pull request and say what you changed and how you tested it (browser + mic used is enough).
 
 No build step and no dependencies. Plain HTML, CSS, and JavaScript only, please.
+
+If this project helped you, please give it a star. It helps more people find it.
