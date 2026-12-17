@@ -49,14 +49,14 @@
     <p class="subtitle">AI Noise Removal for any Earbuds</p>
 
     <div class="status-box">
-      <p id="status">Ready to start</p>
+      <p id="status" aria-live="polite">Ready to start</p>
     </div>
 
     <button id="startBtn">Start Listening</button>
     <button id="stopBtn" disabled>Stop</button>
 
     <div class="noise-control">
-      <label>Noise Suppression Level</label>
+      <label for="noiseLevel">Noise Suppression Level</label>
       <input type="range" id="noiseLevel" min="0" max="1" step="0.1" value="0.5">
       <span id="noiseLevelDisplay">50%</span>
     </div>

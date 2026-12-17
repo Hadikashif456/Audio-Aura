@@ -67,8 +67,14 @@ button:disabled {
 }
 
 button#stopBtn {
-  background: #ff4444;
+  background: #cc2929;
   color: #fff;
+}
+
+button:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .noise-control {
