@@ -1,68 +1,69 @@
-<!-- <!DOCTYPE html>
-<html>
-<head>
-  <title>AudioAura</title>
-</head>
-<body>a
-
-  <h2>AudioAura</h2>
-  <button id="startBtn">Start Listening</button>
-  <p id="status">Press the button to begin</p>
-
-  <script>
-    const btn = document.getElementById('startBtn');
-    const status = document.getElementById('status');
-
-    btn.addEventListener('click', async () => {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const audioContext = new AudioContext();
-        const source = audioContext.createMediaStreamSource(stream);
-        source.connect(audioContext.destination);
-        status.textContent = 'Listening... speak and hear yourself in your earbuds';
-        btn.textContent = 'Running';
-        btn.disabled = true;
-      } catch (err) {
-        status.textContent = 'Error: ' + err.message;
-      }
-    });
-  </script>
-
-</body>
-</html> -->
-<!-- The upper code is just for testing as this one is getting the error so i debug it with the new code below -->
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AudioAura</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AudioAura — Hear Only What Matters</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="top">
+  <span class="logo">AUDIO<span>AURA</span></span>
+  <span class="top-note">REAL-TIME NOISE REMOVAL</span>
+  <span class="top-note red">● LIVE IN YOUR BROWSER</span>
+</header>
 
-  <div class="container">
-    <h1>🎧 AudioAura</h1>
-    <p class="subtitle">AI Noise Removal for any Earbuds</p>
+<section class="hero">
+  <p class="kicker">AI NOISE REMOVAL FOR ANY EARBUDS</p>
+  <h1>HEAR ONLY<br><em>WHAT MATTERS.</em></h1>
+  <p class="sub">Your mic goes in noisy. Clean voice comes out. No install, no account, runs fully in your browser.</p>
+  <canvas id="wave" aria-hidden="true"></canvas>
+</section>
 
-    <div class="status-box">
-      <p id="status" aria-live="polite">Ready to start</p>
-    </div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>NO INSTALL</span><span>✦</span><span>REAL TIME</span><span>✦</span><span>ANY EARBUDS</span><span>✦</span><span>OPEN SOURCE</span><span>✦</span>
+  <span>NO INSTALL</span><span>✦</span><span>REAL TIME</span><span>✦</span><span>ANY EARBUDS</span><span>✦</span><span>OPEN SOURCE</span><span>✦</span>
+</div></div>
 
-    <button id="startBtn">Start Listening</button>
-    <button id="stopBtn" disabled>Stop</button>
+<main class="panel">
+  <div class="status-box"><span class="dot"></span><p id="status" aria-live="polite">Ready to start</p></div>
 
-    <div class="noise-control">
-      <label for="noiseLevel">Noise Suppression Level</label>
-      <input type="range" id="noiseLevel" min="0" max="1" step="0.1" value="0.5">
-      <span id="noiseLevelDisplay">50%</span>
-    </div>
+  <div class="controls">
+    <button id="startBtn">START LISTENING →</button>
+    <button id="stopBtn" disabled>STOP</button>
   </div>
 
-  <script src="app.js"></script>
+  <div class="noise-control">
+    <div class="noise-head">
+      <label for="noiseLevel">NOISE SUPPRESSION</label>
+      <span id="noiseLevelDisplay">50%</span>
+    </div>
+    <input type="range" id="noiseLevel" min="0" max="1" step="0.1" value="0.5">
+    <div class="noise-scale"><span>OFF</span><span>BALANCED</span><span>MAX</span></div>
+  </div>
+</main>
 
+<section class="stats">
+  <div><strong>0</strong><span>installs needed</span></div>
+  <div><strong>100%</strong><span>runs in browser</span></div>
+  <div><strong>5</strong><span>merged open-source PRs by the maker</span></div>
+</section>
+
+<footer>
+  <span>BUILT BY HADI KASHIF</span>
+  <a href="https://github.com/Hadikashif456/Audio-Aura">GITHUB ↗</a>
+  <span>OPEN FOR CONTRIBUTORS</span>
+</footer>
+
+<script src="app.js"></script>
+<script>
+// Decorative waveform, animates stronger while listening
+const c=document.getElementById('wave'),x=c.getContext('2d');let t=0;
+function draw(){const w=c.width=c.offsetWidth*2,h=c.height=180;x.clearRect(0,0,w,h);
+ const live=!document.getElementById('stopBtn').disabled;
+ for(let i=0;i<90;i++){const px=i*(w/90);const a=(live?70:26)*Math.abs(Math.sin(i*.35+t))*(0.4+Math.random()*0.6);
+  x.fillStyle=i%9===0?'#e10600':'rgba(255,255,255,.85)';x.fillRect(px,h/2-a,5,a*2);}
+ t+=live?0.14:0.04;requestAnimationFrame(draw);}draw();
+</script>
 </body>
 </html>
