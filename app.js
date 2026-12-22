@@ -64,7 +64,7 @@ stopBtn.disabled = false;
 
   } catch (err) {
     if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
-        status.textContent = "Microphone access was blocked. Allow the microphone in your browser's site settings, then press Start again.";
+        status.textContent = 'Microphone blocked. Please allow mic access and try again.';
     } else {
         status.textContent = 'Unable to start the microphone. Check your device and try again.';
     }
