@@ -3,51 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AudioAura — Hear Only What Matters</title>
+<title>AudioAura — Hear only what matters</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="liquidGlass" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency="0.006 0.010" numOctaves="2" seed="11" result="noise"/>
+<feGaussianBlur in="noise" stdDeviation="1.6" result="soft"/>
+<feDisplacementMap in="SourceGraphic" in2="soft" scale="80" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs></svg>
+
 <header class="top">
   <span class="logo">AUDIO<span>AURA</span></span>
-  <span class="top-note">REAL-TIME NOISE REMOVAL</span>
-  <span class="top-note red">● LIVE IN YOUR BROWSER</span>
+  <span class="top-note">OPEN SOURCE ✦ LIVE</span>
 </header>
 
-<section class="hero">
-  <p class="kicker">AI NOISE REMOVAL FOR ANY EARBUDS</p>
-  <h1>HEAR ONLY<br><em>WHAT MATTERS.</em></h1>
-  <p class="sub">Your mic goes in noisy. Clean voice comes out. No install, no account, runs fully in your browser.</p>
-  <canvas id="wave" aria-hidden="true"></canvas>
-</section>
-
-<div class="ticker" aria-hidden="true"><div class="ticker-track">
-  <span>NO INSTALL</span><span>✦</span><span>REAL TIME</span><span>✦</span><span>ANY EARBUDS</span><span>✦</span><span>OPEN SOURCE</span><span>✦</span>
-  <span>NO INSTALL</span><span>✦</span><span>REAL TIME</span><span>✦</span><span>ANY EARBUDS</span><span>✦</span><span>OPEN SOURCE</span><span>✦</span>
-</div></div>
-
-<main class="panel">
-  <div class="status-box"><span class="dot"></span><p id="status" aria-live="polite">Ready to start</p></div>
-
-  <div class="controls">
-    <button id="startBtn">START LISTENING →</button>
-    <button id="stopBtn" disabled>STOP</button>
-  </div>
-
-  <div class="noise-control">
-    <div class="noise-head">
-      <label for="noiseLevel">NOISE SUPPRESSION</label>
-      <span id="noiseLevelDisplay">50%</span>
+<main class="stage">
+  <div class="big-num" aria-hidden="true">05</div>
+  <section class="glass">
+    <div class="glass-bg" aria-hidden="true"></div>
+    <div class="glass-in">
+      <div class="row">
+        <span class="chip">WEB AUDIO · 2026</span>
+        <span class="live">● LIVE IN YOUR BROWSER</span>
+      </div>
+      <h1>Hear only<br><em>what matters.</em></h1>
+      <p class="sub">Real-time noise removal in the browser. Speak into any mic, clean voice comes out. No install, no account.</p>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="status-box"><span class="dot"></span><p id="status" aria-live="polite">Ready to start</p></div>
+      <div class="controls">
+        <button id="startBtn">Start Listening ↗</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+      <div class="noise-control">
+        <div class="noise-head">
+          <label for="noiseLevel">NOISE SUPPRESSION</label>
+          <span id="noiseLevelDisplay">50%</span>
+        </div>
+        <input type="range" id="noiseLevel" min="0" max="1" step="0.1" value="0.5">
+        <div class="noise-scale"><span>OFF</span><span>BALANCED</span><span>MAX</span></div>
+      </div>
     </div>
-    <input type="range" id="noiseLevel" min="0" max="1" step="0.1" value="0.5">
-    <div class="noise-scale"><span>OFF</span><span>BALANCED</span><span>MAX</span></div>
-  </div>
+  </section>
 </main>
-
-<section class="stats">
-  <div><strong>0</strong><span>installs needed</span></div>
-  <div><strong>100%</strong><span>runs in browser</span></div>
-  <div><strong>5</strong><span>merged open-source PRs by the maker</span></div>
-</section>
 
 <footer>
   <span>BUILT BY HADI KASHIF</span>
@@ -57,12 +56,12 @@
 
 <script src="app.js"></script>
 <script>
-// Decorative waveform, animates stronger while listening
 const c=document.getElementById('wave'),x=c.getContext('2d');let t=0;
-function draw(){const w=c.width=c.offsetWidth*2,h=c.height=180;x.clearRect(0,0,w,h);
+function draw(){const w=c.width=c.offsetWidth*2,h=c.height=120;x.clearRect(0,0,w,h);
  const live=!document.getElementById('stopBtn').disabled;
- for(let i=0;i<90;i++){const px=i*(w/90);const a=(live?70:26)*Math.abs(Math.sin(i*.35+t))*(0.4+Math.random()*0.6);
-  x.fillStyle=i%9===0?'#e10600':'rgba(255,255,255,.85)';x.fillRect(px,h/2-a,5,a*2);}
+ for(let i=0;i<72;i++){const px=i*(w/72);const a=(live?52:30)*Math.abs(Math.sin(i*.35+t))*(0.4+Math.random()*0.6);
+  x.fillStyle=i%9===0?'#8fb82e':'rgba(20,20,16,.68)';
+  x.beginPath();x.roundRect(px,h/2-a,6,a*2,3);x.fill();}
  t+=live?0.14:0.04;requestAnimationFrame(draw);}draw();
 </script>
 </body>
