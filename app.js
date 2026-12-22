@@ -88,6 +88,23 @@ stopBtn.addEventListener('click', () => {
     stopBtn.disabled = true;
 });
 
+document.addEventListener('keydown', (event) => {
+    if(
+        event.target.tagName === 'INPUT' ||
+        event.target.tagName === 'TEXTAREA' ||
+        event.target.isContentEditable
+    ) {
+        return;
+    }
+
+    if(event.key.toLowerCase() === 's' && !startBtn.disabled){
+        startBtn.click();
+    }
+    if(event.key === 'Escape' && !stopBtn.disabled){
+        stopBtn.click();
+    }
+});
+
 
 // Builds a chain of audio filters that clean up the sound
 function buildFilterChain(ctx) {
