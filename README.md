@@ -98,7 +98,7 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 
 <br/>
 
-Built by [Hadi Kashif](https://github.com/Hadikashif456) · [Portfolio](https://hadikashif.netlify.app) · [Live Demo](https://hadikashif456.github.io/Audio-Aura/)
+Built by [Hadi Kashif](https://github.com/Hadikashif456) · [Portfolio](https://hadikashif456.github.io/) · [Live Demo](https://hadikashif456.github.io/Audio-Aura/)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=110&color=0:c8f542,100:f2f2e8&section=footer" width="100%" alt="footer wave"/>
 
