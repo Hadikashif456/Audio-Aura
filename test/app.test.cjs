@@ -5,9 +5,18 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const appPath = path.join(__dirname, '..', 'app.js');
+const slider = {
+    value: '0.5',
+    addEventListener(event, handler) { this[event] = handler; },
+    setAttribute(name, value) { this[name] = value; }
+};
+const elements = {
+    noiseLevel: slider,
+    noiseLevelDisplay: {},
+    noiseMeterFill: { style: {} }
+};
 const app = {
-    // Register handlers without invoking them or opening an audio device.
-    document: { getElementById: () => ({ addEventListener() {} }) }
+    document: { getElementById: id => elements[id] ?? { addEventListener() {} } }
 };
 vm.runInNewContext(fs.readFileSync(appPath, 'utf8'), app, { filename: appPath });
 
@@ -34,3 +43,18 @@ for (const [level, expected] of [
         }, expected);
     });
 }
+
+test('meter and percentage follow the initial slider value and input before listening', () => {
+    function checkDisplay(percentage) {
+        assert.equal(elements.noiseMeterFill.style.transform, `scaleX(${slider.value})`);
+        assert.equal(elements.noiseLevelDisplay.textContent, percentage);
+        assert.equal(slider['aria-valuetext'], percentage);
+    }
+
+    checkDisplay('50%');
+    for (const [value, percentage] of [['0', '0%'], ['0.7', '70%'], ['1', '100%']]) {
+        slider.value = value;
+        slider.input();
+        checkDisplay(percentage);
+    }
+});
