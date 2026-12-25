@@ -15,6 +15,9 @@ h1{font-size:clamp(46px,8vw,76px);font-weight:800;line-height:1.02;letter-spacin
 h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400}
 .sub{color:#3c3c33;font-size:17px;line-height:1.65;max-width:540px;margin-top:16px}
 #wave{width:100%;height:60px;display:block;margin-top:18px}
+.noise-meter{height:6px;margin-bottom:14px;border-radius:999px;overflow:hidden;background:rgba(20,20,16,.68)}
+#noiseMeterFill{height:100%;background:#c8f542;transform-origin:left}
+@media(prefers-reduced-motion:no-preference){#noiseMeterFill{transition:transform .15s ease-out}}
 .status-box{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:20px;padding:16px 20px;font-size:16px;margin-top:8px}
 .dot{width:10px;height:10px;border-radius:50%;background:#8fb82e;flex:none;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.25}}

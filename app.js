@@ -8,11 +8,19 @@ const stopBtn = document.getElementById('stopBtn');
 const status = document.getElementById('status');
 const noiseSlider = document.getElementById('noiseLevel');
 const noiseLevelDisplay = document.getElementById('noiseLevelDisplay');
+const noiseMeterFill = document.getElementById('noiseMeterFill');
 
-// Update display when slider moves
+function updateNoiseDisplay() {
+    const level = noiseSlider.value;
+    const percentage = Math.round(level * 100) + '%';
+    noiseLevelDisplay.textContent = percentage;
+    noiseSlider.setAttribute('aria-valuetext', percentage);
+    noiseMeterFill.style.transform = 'scaleX(' + level + ')';
+}
+
+updateNoiseDisplay();
 noiseSlider.addEventListener('input', () => {
-    const val = Math.round(noiseSlider.value * 100);
-    noiseLevelDisplay.textContent = val + '%';
+    updateNoiseDisplay();
 
     // If already running, update the filter live
     if (filterNode) {
